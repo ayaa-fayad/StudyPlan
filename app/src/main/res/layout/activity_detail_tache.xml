@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FBF7FC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Bouton retour -->
+        <Button
+            android:id="@+id/btnRetour"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Retour à l'accueil"
+            android:textColor="#5B4BDB"
+            android:textSize="14sp"
+            android:textAllCaps="false"
+            android:backgroundTint="#E9DDF8"
+            android:layout_marginBottom="25dp" />
+
+        <!-- En-tête -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🌸 StudyPlan"
+            android:textColor="#8E6BBE"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="25dp" />
+
+        <!-- Titre de la page -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Détails de la tâche"
+            android:textColor="#5B4BDB"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Consulte les informations de ta tâche"
+            android:textColor="#9B8AAE"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="30dp" />
+
+        <!-- Carte des détails -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp">
+
+            <!-- Titre -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📝 Titre de la tâche"
+                android:textColor="#8E6BBE"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txtTitreDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Titre de la tâche"
+                android:textColor="#5B4BDB"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:padding="14dp"
+                android:background="@drawable/bg_lavande"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Matière -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📚 Matière"
+                android:textColor="#8E6BBE"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txtMatiereDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Matière"
+                android:textColor="#5B4BDB"
+                android:textSize="17sp"
+                android:padding="14dp"
+                android:background="@drawable/bg_lavande"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Date -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📅 Date limite"
+                android:textColor="#8E6BBE"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txtDateDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Date"
+                android:textColor="#5B4BDB"
+                android:textSize="17sp"
+                android:padding="14dp"
+                android:background="@drawable/bg_lavande"
+                android:layout_marginBottom="20dp" />
+
+            <!-- État -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📌 État de la tâche"
+                android:textColor="#8E6BBE"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/txtEtatDetail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="En cours"
+                android:textColor="#D18A9B"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:padding="14dp"
+                android:background="@drawable/bg_lavande" />
+
+        </LinearLayout>
+
+        <!-- Bouton modifier -->
+        <Button
+            android:id="@+id/btnModifier"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="✏️ Modifier la tâche"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#8E6BBE"
+            android:layout_marginTop="25dp" />
+
+        <!-- Bouton terminer -->
+        <Button
+            android:id="@+id/btnTerminer"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="✓ Marquer comme terminée"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:backgroundTint="#D18A9B"
+            android:layout_marginTop="12dp" />
+
+        <!-- Pied de page -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🌷 Organise tes études avec StudyPlan"
+            android:textColor="#B59AD8"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="15dp" />
+
+    </LinearLayout>
+
+</ScrollView>

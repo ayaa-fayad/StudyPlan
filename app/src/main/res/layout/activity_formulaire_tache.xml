@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FBF7FC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Titre -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🌸 StudyPlan"
+            android:textColor="#8E6BBE"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nouvelle tâche"
+            android:textColor="#5B4BDB"
+            android:textSize="27sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Organise tes devoirs et tes révisions"
+            android:textColor="#9A8BA8"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- Carte du formulaire -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:background="@drawable/bg_card"
+            android:elevation="4dp">
+
+            <!-- Titre de la tâche -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Titre de la tâche"
+                android:textColor="#5B4BDB"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/edtTitre"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Ex : Réviser Java"
+                android:padding="14dp"
+                android:textSize="14sp"
+                android:singleLine="true"
+                android:background="@drawable/bg_lavande"
+                android:textColor="#5B4BDB"
+                android:textColorHint="#B7A5CC"
+                android:layout_marginBottom="22dp"/>
+
+            <!-- Matière -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Matière"
+                android:textColor="#5B4BDB"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/edtMatiere"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Ex : Programmation"
+                android:padding="14dp"
+                android:textSize="14sp"
+                android:singleLine="true"
+                android:textColor="#5B4BDB"
+                android:textColorHint="#B7A5CC"
+                android:background="@drawable/bg_lavande"
+                android:layout_marginBottom="22dp"/>
+
+            <!-- Date limite -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Date limite 📅"
+                android:textColor="#5B4BDB"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/edtDate"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Choisir une date"
+                android:padding="14dp"
+                android:textSize="14sp"
+                android:focusable="false"
+                android:clickable="true"
+                android:textColor="#5B4BDB"
+                android:textColorHint="#B7A5CC"
+                android:background="@drawable/bg_lavande"
+                android:layout_marginBottom="28dp"/>
+
+            <!-- Bouton enregistrer -->
+            <Button
+                android:id="@+id/btnEnregistrer"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Enregistrer la tâche  ✓"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:backgroundTint="#8E6BBE"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🌷 Chaque petite tâche te rapproche de ton objectif !"
+            android:textColor="#A28DB5"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:layout_marginTop="25dp"/>
+
+    </LinearLayout>
+</ScrollView>
