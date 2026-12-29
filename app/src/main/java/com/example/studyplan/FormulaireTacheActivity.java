@@ -101,36 +101,74 @@ public class FormulaireTacheActivity extends AppCompatActivity {
                 return;
             }
 
+            btnEnregistrer.setEnabled(false);
+
             if (modeModification) {
 
-                // Modifier la tâche existante
+                // Modifier la tâche existante sur le serveur
                 Tache tache = GestionTaches.listeTaches.get(position);
 
-                tache.titre = titre;
-                tache.matiere = matiere;
-                tache.date = date;
+                ApiClient.modifier(
+                        tache.id,
+                        titre,
+                        matiere,
+                        date,
+                        tache.terminee,
+                        new ApiClient.Reponse<Tache>() {
 
-                Toast.makeText(this,
-                        "Tâche modifiée avec succès !",
-                        Toast.LENGTH_SHORT).show();
+                            @Override
+                            public void succes(Tache miseAJour) {
+                                GestionTaches.listeTaches.set(position, miseAJour);
+
+                                Toast.makeText(FormulaireTacheActivity.this,
+                                        "Tâche modifiée avec succès !",
+                                        Toast.LENGTH_SHORT).show();
+
+                                finish();
+                            }
+
+                            @Override
+                            public void echec(String message) {
+                                btnEnregistrer.setEnabled(true);
+
+                                Toast.makeText(FormulaireTacheActivity.this,
+                                        message,
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        }
+                );
 
             } else {
 
-                // Ajouter une nouvelle tâche
-                Tache nouvelleTache = new Tache(
+                // Ajouter une nouvelle tâche sur le serveur
+                ApiClient.ajouter(
                         titre,
                         matiere,
-                        date
+                        date,
+                        new ApiClient.Reponse<Tache>() {
+
+                            @Override
+                            public void succes(Tache nouvelleTache) {
+                                GestionTaches.listeTaches.add(nouvelleTache);
+
+                                Toast.makeText(FormulaireTacheActivity.this,
+                                        "Tâche ajoutée avec succès !",
+                                        Toast.LENGTH_SHORT).show();
+
+                                finish();
+                            }
+
+                            @Override
+                            public void echec(String message) {
+                                btnEnregistrer.setEnabled(true);
+
+                                Toast.makeText(FormulaireTacheActivity.this,
+                                        message,
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        }
                 );
-
-                GestionTaches.listeTaches.add(nouvelleTache);
-
-                Toast.makeText(this,
-                        "Tâche ajoutée avec succès !",
-                        Toast.LENGTH_SHORT).show();
             }
-
-            finish();
         });
     }
 }

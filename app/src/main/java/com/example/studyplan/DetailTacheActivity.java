@@ -68,19 +68,39 @@ public class DetailTacheActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Marquer la tâche comme terminée
+        // Marquer la tâche comme terminée sur le serveur
         btnTerminer.setOnClickListener(v -> {
 
             Tache tache =
                     GestionTaches.listeTaches.get(position);
 
-            tache.terminee = true;
+            if (tache.terminee) {
+                return;
+            }
 
-            afficherDetails();
+            ApiClient.terminer(
+                    tache.id,
+                    new ApiClient.Reponse<Tache>() {
 
-            Toast.makeText(this,
-                    "Tâche terminée !",
-                    Toast.LENGTH_SHORT).show();
+                        @Override
+                        public void succes(Tache miseAJour) {
+                            GestionTaches.listeTaches.set(position, miseAJour);
+
+                            afficherDetails();
+
+                            Toast.makeText(DetailTacheActivity.this,
+                                    "Tâche terminée !",
+                                    Toast.LENGTH_SHORT).show();
+                        }
+
+                        @Override
+                        public void echec(String message) {
+                            Toast.makeText(DetailTacheActivity.this,
+                                    message,
+                                    Toast.LENGTH_LONG).show();
+                        }
+                    }
+            );
         });
     }
 

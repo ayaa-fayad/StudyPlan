@@ -41,6 +41,29 @@ public class ListeTachesActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         afficherTaches();
+        chargerTaches();
+    }
+
+    // Récupère la liste depuis le backend Java
+    private void chargerTaches() {
+
+        ApiClient.lister(new ApiClient.Reponse<java.util.List<Tache>>() {
+
+            @Override
+            public void succes(java.util.List<Tache> taches) {
+                GestionTaches.remplacer(taches);
+                afficherTaches();
+            }
+
+            @Override
+            public void echec(String message) {
+                Toast.makeText(
+                        ListeTachesActivity.this,
+                        message + " — démarre le backend Java.",
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+        });
     }
 
     private void afficherTaches() {
@@ -173,15 +196,36 @@ public class ListeTachesActivity extends AppCompatActivity {
                         .setMessage("Voulez-vous vraiment supprimer cette tâche ?")
                         .setPositiveButton("Oui", (dialog, which) -> {
 
-                            GestionTaches.listeTaches.remove(position);
+                            Tache aSupprimer =
+                                    GestionTaches.listeTaches.get(position);
 
-                            Toast.makeText(
-                                    this,
-                                    "Tâche supprimée !",
-                                    Toast.LENGTH_SHORT
-                            ).show();
+                            ApiClient.supprimer(
+                                    aSupprimer.id,
+                                    new ApiClient.Reponse<String>() {
 
-                            afficherTaches();
+                                        @Override
+                                        public void succes(String donnees) {
+                                            GestionTaches.listeTaches.remove(position);
+
+                                            Toast.makeText(
+                                                    ListeTachesActivity.this,
+                                                    "Tâche supprimée !",
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+
+                                            afficherTaches();
+                                        }
+
+                                        @Override
+                                        public void echec(String message) {
+                                            Toast.makeText(
+                                                    ListeTachesActivity.this,
+                                                    message,
+                                                    Toast.LENGTH_LONG
+                                            ).show();
+                                        }
+                                    }
+                            );
                         })
                         .setNegativeButton("Non", null)
                         .show();
